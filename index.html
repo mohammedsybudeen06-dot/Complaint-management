@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=900">
+<title>Online Complaint Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <h1>Complaint Portal</h1>
+  <button data-v="dash" class="on">Dashboard</button>
+  <button data-v="reg">Register</button>
+  <button data-v="track">Track status</button>
+  <button data-v="admin">Admin</button>
+  <button data-v="feed">Feedback</button>
+</nav>
+<main>
+  <section id="dash" class="view on">
+    <h2>Overview</h2>
+    <div class="cards" id="cards"></div>
+    <div class="box"><h3>Complaints, last 7 days</h3><div id="chart"></div></div>
+    <div class="box"><h3>Recent complaints</h3><table id="recent"></table></div>
+    <div class="box"><h3>Complaints by category</h3><div id="cats"></div></div>
+  </section>
+
+  <section id="reg" class="view">
+    <h2>Register a complaint</h2>
+    <form class="box" id="regForm">
+      <input id="name" placeholder="Your name" required>
+      <select id="cat"><option>Water supply</option><option>Street light</option><option>Road damage</option><option>Garbage</option><option>Other</option></select>
+      <textarea id="desc" rows="4" placeholder="Describe the problem" required></textarea>
+      <button class="go">Submit complaint</button>
+      <p id="regMsg"></p>
+    </form>
+  </section>
+
+  <section id="track" class="view">
+    <h2>Track status</h2>
+    <form class="box" id="trackForm">
+      <input id="tid" placeholder="Complaint ID, e.g. C101" required>
+      <button class="go">Check status</button>
+      <p id="trackMsg"></p>
+    </form>
+  </section>
+
+  <section id="admin" class="view">
+    <h2>Admin dashboard</h2>
+    <div class="box"><table id="all"></table></div>
+  </section>
+
+  <section id="feed" class="view">
+    <h2>Feedback</h2>
+    <form class="box" id="feedForm">
+      <select id="rate"><option value="5">5 - Very good</option><option value="4">4 - Good</option><option value="3">3 - Okay</option><option value="2">2 - Poor</option><option value="1">1 - Very poor</option></select>
+      <textarea id="comment" rows="3" placeholder="Your comment" required></textarea>
+      <button class="go">Send feedback</button>
+      <p id="feedMsg"></p>
+    </form>
+    <div class="box" id="feedList"></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
